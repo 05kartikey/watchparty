@@ -2,6 +2,12 @@
 
 Minimal, publish-ready local-file watch party app that keeps everyone's **native VLC Media Player** locked in sync — nothing else.
 
+## Download & Install (Windows)
+1. Install **[VLC Media Player](https://www.videolan.org/vlc/)** (2.x, 3.x, or 4.x).
+2. Download the latest **`WatchParty Setup *.exe`** from **[GitHub Releases](https://github.com/05kartikey/watchparty/releases/latest)**.
+3. Run the installer *(if Windows SmartScreen pops up for this unsigned release, click **More info → Run anyway**)*.
+4. Open **WatchParty** — it connects automatically to the hosted room server (`wss://watchparty-server-bi7q.onrender.com`), zero setup required! *(First connection after idle time may take ~30–50s while the free server wakes up.)*
+
 ## What It Does (Phase 1)
 - Create a room and share an 8-character CSPRNG passkey (`XXXX-XXXX`).
 - Verify every member's local video file against the room owner's reference file (`SHA-256(first 64 KB + last 64 KB + exact byte size)` + duration):

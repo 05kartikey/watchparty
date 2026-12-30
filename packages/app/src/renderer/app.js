@@ -210,7 +210,7 @@
 
     if (!inputsInitialized) {
       els.nameInput.value = state.displayName || '';
-      els.serverUrlInput.value = state.serverUrl || 'ws://127.0.0.1:8787';
+      els.serverUrlInput.value = state.serverUrl || 'wss://watchparty-server-bi7q.onrender.com';
       inputsInitialized = true;
     }
 

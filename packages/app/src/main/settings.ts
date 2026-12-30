@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 
-export const DEFAULT_SERVER_URL = 'ws://127.0.0.1:8787';
+export const DEFAULT_SERVER_URL = 'wss://watchparty-server-bi7q.onrender.com';
 
 const SettingsSchema = z.object({
   displayName: z.string().max(32).default(''),
