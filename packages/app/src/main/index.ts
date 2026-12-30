@@ -86,7 +86,7 @@ if (!gotLock) {
       minWidth: 480,
       minHeight: 580,
       title: profile ? `WatchParty (${profile})` : 'WatchParty',
-      backgroundColor: '#1e1f22',
+      backgroundColor: '#f4f5f7',
       autoHideMenuBar: true,
       icon: windowIconPath,
       show: false,
