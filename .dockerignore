@@ -1,0 +1,11 @@
+node_modules
+packages/*/node_modules
+packages/*/dist
+packages/app/release
+packages/app/stage
+.git
+.github
+*.log
+.env
+.env.*
+!.env.example

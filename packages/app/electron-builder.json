@@ -1,0 +1,36 @@
+{
+  "appId": "com.watchparty.vlc",
+  "productName": "WatchParty",
+  "electronVersion": "35.7.5",
+  "npmRebuild": false,
+  "directories": {
+    "app": "stage",
+    "output": "release"
+  },
+  "files": [
+    "package.json",
+    "dist/**/*",
+    "!**/*.map",
+    "!**/*.d.ts",
+    {
+      "from": "node_modules",
+      "to": "node_modules",
+      "filter": ["**/*", "!**/*.map", "!**/*.d.ts"]
+    }
+  ],
+  "win": {
+    "icon": "assets/icon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "signAndEditExecutable": false
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true
+  }
+}

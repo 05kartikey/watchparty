@@ -1,0 +1,28 @@
+{
+  "name": "@watchparty/app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal VLC-inspired watch party companion app (background sync only)",
+  "author": "WatchParty",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-renderer.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "electron .",
+    "stage": "node scripts/prepare-stage.js",
+    "pack:win": "npm run build && npm run stage && electron-builder --config electron-builder.json --win --dir",
+    "dist:win": "npm run build && npm run stage && electron-builder --config electron-builder.json --win nsis"
+  },
+  "dependencies": {
+    "@watchparty/shared": "0.1.0",
+    "ws": "^8.18.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "electron": "35.7.5",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2"
+  }
+}

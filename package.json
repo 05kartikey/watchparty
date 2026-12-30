@@ -1,0 +1,24 @@
+{
+  "name": "watchparty",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal, publish-ready local-file VLC watch party synchronization app",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/app"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@watchparty/shared && npm run build --workspace=@watchparty/server && npm run build --workspace=@watchparty/app",
+    "build:shared": "npm run build --workspace=@watchparty/shared",
+    "build:server": "npm run build --workspace=@watchparty/server",
+    "build:app": "npm run build --workspace=@watchparty/app",
+    "typecheck": "npm run typecheck --workspace=@watchparty/shared && npm run typecheck --workspace=@watchparty/server && npm run typecheck --workspace=@watchparty/app",
+    "test": "npm run test --workspace=@watchparty/shared && npm run test --workspace=@watchparty/server",
+    "start:server": "npm run start --workspace=@watchparty/server",
+    "start:app": "npm run start --workspace=@watchparty/app"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: watchparty-server
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci && npm run build:shared && npm run build:server
+    startCommand: npm run start:server
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: NODE_ENV
+        value: "production"
+      - key: MAX_ROOMS
+        value: "500"
+      - key: MAX_MEMBERS_PER_ROOM
+        value: "50"
+      - key: DISCONNECT_GRACE_MS
+        value: "20000"
+      - key: EMPTY_ROOM_TTL_MS
+        value: "120000"

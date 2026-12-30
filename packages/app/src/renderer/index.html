@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WatchParty</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="cone-icon" aria-hidden="true"></span>
+        <span class="brand-name">WatchParty</span>
+      </div>
+      <div class="conn-pill" id="connPill" data-state="disconnected">
+        <span class="dot"></span>
+        <span id="connText">Offline</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="alert alert-error hidden" id="errorBanner">
+        <span id="errorText"></span>
+        <button class="icon-btn" id="clearErrorBtn" type="button" title="Dismiss">×</button>
+      </div>
+
+      <div class="alert alert-busy hidden" id="busyBanner">
+        <span id="busyText"></span>
+      </div>
+
+      <!-- HOME VIEW -->
+      <section id="homeView" class="home-layout">
+        <div class="field">
+          <label class="label" for="nameInput">Display Name</label>
+          <input
+            id="nameInput"
+            class="input input-lg"
+            type="text"
+            maxlength="32"
+            placeholder="Enter your name"
+            autocomplete="off"
+          />
+        </div>
+
+        <button id="createRoomBtn" class="btn btn-primary btn-lg" type="button">
+          Create Room
+        </button>
+
+        <div class="divider"><span>or join with passkey</span></div>
+
+        <div class="row">
+          <input
+            id="passkeyInput"
+            class="input input-lg input-mono"
+            type="text"
+            maxlength="12"
+            placeholder="XXXX-XXXX"
+            autocomplete="off"
+          />
+          <button id="joinRoomBtn" class="btn btn-secondary btn-lg" type="button">Join</button>
+        </div>
+
+        <details class="settings-box">
+          <summary class="settings-summary">Settings</summary>
+          <div class="settings-body">
+            <div class="field">
+              <label class="label" for="serverUrlInput">Room Server</label>
+              <input
+                id="serverUrlInput"
+                class="input input-mono"
+                type="text"
+                placeholder="ws://127.0.0.1:8787"
+                autocomplete="off"
+              />
+            </div>
+            <div class="vlc-row">
+              <div class="vlc-info">
+                <div class="label">VLC Path</div>
+                <div class="muted truncate" id="vlcPathText">Checking...</div>
+              </div>
+              <button id="pickVlcBtn" class="btn btn-secondary" type="button">Locate</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ROOM VIEW -->
+      <section id="roomView" class="room-layout hidden">
+        <!-- Passkey bar -->
+        <div class="room-header">
+          <div class="passkey-block">
+            <div class="label">Passkey</div>
+            <div class="passkey-row">
+              <span class="passkey-code" id="roomPasskey">----</span>
+              <button id="copyPasskeyBtn" class="btn btn-secondary btn-sm" type="button">Copy</button>
+            </div>
+          </div>
+          <button id="leaveRoomBtn" class="btn btn-ghost" type="button">Leave</button>
+        </div>
+
+        <!-- Video section -->
+        <section class="panel">
+          <div class="row-between">
+            <h2 class="section-title">Video</h2>
+            <span class="badge" id="fileMatchBadge">Waiting</span>
+          </div>
+
+          <div class="file-info">
+            <div class="file-name truncate" id="selectedFileName">No file selected</div>
+            <div class="muted" id="fileMatchMessage">Choose your local video file</div>
+          </div>
+
+          <div class="row">
+            <button id="pickVideoBtn" class="btn btn-secondary btn-flex" type="button">
+              Choose Video
+            </button>
+            <button id="openVlcBtn" class="btn btn-primary btn-flex" type="button">
+              Open in VLC
+            </button>
+          </div>
+
+          <button id="overrideMatchBtn" class="btn btn-amber hidden" type="button">
+            Join Sync Anyway
+          </button>
+
+          <button id="promoteRefBtn" class="btn btn-amber hidden" type="button">
+            Set This File as Room Video
+          </button>
+
+          <div class="alert alert-warn hidden" id="fileSwapWarning">
+            File doesn't match — open the room video in VLC to resume sync.
+          </div>
+        </section>
+
+        <!-- Playback mini bar -->
+        <section class="panel" id="miniBarCard">
+          <div class="row-between">
+            <h2 class="section-title">Playback</h2>
+            <span class="mini-time" id="miniTimeText">0:00 / --:--</span>
+          </div>
+
+          <input
+            id="miniSeekSlider"
+            class="mini-slider"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="0"
+            disabled
+          />
+
+          <div class="mini-buttons">
+            <button id="miniBackBtn" class="btn btn-secondary" type="button" disabled>-10s</button>
+            <button id="miniPlayPauseBtn" class="btn btn-primary mini-play" type="button" disabled>
+              Play
+            </button>
+            <button id="miniFwdBtn" class="btn btn-secondary" type="button" disabled>+10s</button>
+          </div>
+
+          <div class="muted hidden" id="miniBarHint"></div>
+        </section>
+
+        <!-- Members section -->
+        <section class="panel">
+          <div class="row-between">
+            <h2 class="section-title">Members</h2>
+            <div class="control-toggle">
+              <span class="muted" id="controlModeLabel">Owner only</span>
+              <button id="controlModeToggleBtn" class="btn btn-secondary btn-sm hidden" type="button">
+                Allow All
+              </button>
+            </div>
+          </div>
+
+          <ul id="memberList" class="member-list"></ul>
+        </section>
+
+        <!-- Logs section -->
+        <section class="panel panel-logs">
+          <div class="row-between">
+            <h2 class="section-title">Logs</h2>
+            <button id="clearLogsBtn" class="btn btn-ghost btn-xs" type="button">Clear</button>
+          </div>
+          <div id="logsList" class="logs-list">
+            <div class="muted">No events yet.</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer hidden" id="footerInfo"></footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
