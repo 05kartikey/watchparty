@@ -61,3 +61,7 @@ This repo includes [render.yaml](render.yaml) (and a multi-stage [Dockerfile](Do
    GitHub Actions automatically builds and attaches **`WatchParty Setup 0.1.0.exe`** to your **Releases** page.
 
 The desktop app enforces `wss://` for all remote servers (`ws://` is allowed strictly on `127.0.0.1` / `localhost`).
+
+## License & Code Signing
+- Licensed under the [MIT License](LICENSE).
+- See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) for code signing status, build provenance, and privacy details.
